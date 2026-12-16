@@ -18,6 +18,23 @@ window.PROJECTS = [
   var sheetLink = document.getElementById("detail-link");
   var sheetClose = document.getElementById("detail-close");
 
+  var embedded = false;
+  try {
+    embedded = window.self !== window.top;
+  } catch (error) {
+    embedded = true;
+  }
+
+  if (embedded) {
+    var backLink = document.querySelector(".topbar .back");
+    if (backLink) {
+      backLink.addEventListener("click", function (event) {
+        event.preventDefault();
+        window.parent.postMessage({ type: "hm:close-showcase" }, window.location.origin);
+      });
+    }
+  }
+
   function nameOf(project) {
     return String(project.name || "Untitled");
   }

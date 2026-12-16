@@ -84,3 +84,65 @@
     });
   });
 })();
+
+(function () {
+  "use strict";
+
+  var layer = document.getElementById("showcase-layer");
+  var frame = document.getElementById("showcase-frame");
+  var link = document.querySelector('a[href="showcase/"]');
+
+  if (!layer || !frame || !link || !window.history || !window.history.pushState) {
+    return;
+  }
+
+  var opened = false;
+
+  function openShowcase(pushUrl) {
+    if (!opened) {
+      if (!frame.getAttribute("src")) {
+        frame.setAttribute("src", "showcase/");
+      }
+      layer.hidden = false;
+      document.body.classList.add("showcase-open");
+      opened = true;
+    }
+    if (pushUrl) {
+      window.history.pushState({ showcase: true }, "", "showcase/");
+    }
+  }
+
+  function closeShowcase() {
+    if (!opened) {
+      return;
+    }
+    layer.hidden = true;
+    document.body.classList.remove("showcase-open");
+    opened = false;
+  }
+
+  link.addEventListener("click", function (event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
+    event.preventDefault();
+    openShowcase(true);
+  });
+
+  window.addEventListener("popstate", function () {
+    closeShowcase();
+  });
+
+  window.addEventListener("message", function (event) {
+    if (event.origin !== window.location.origin) {
+      return;
+    }
+    if (event.data && event.data.type === "hm:close-showcase") {
+      if (window.history.state && window.history.state.showcase) {
+        window.history.back();
+      } else {
+        closeShowcase();
+      }
+    }
+  });
+})();
