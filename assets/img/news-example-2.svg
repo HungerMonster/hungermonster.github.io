@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Placeholder news image">
+  <rect width="1280" height="720" fill="#203a52"/>
+  <circle cx="250" cy="360" r="150" fill="#e3c3a3"/>
+  <circle cx="250" cy="360" r="64" fill="#203a52"/>
+  <rect x="470" y="220" width="620" height="44" rx="10" fill="#fdf0dc"/>
+  <rect x="470" y="300" width="460" height="24" rx="8" fill="#b4929c"/>
+  <rect x="470" y="348" width="540" height="24" rx="8" fill="#7f6782"/>
+  <rect x="470" y="428" width="240" height="112" rx="16" fill="#2c4d69"/>
+  <rect x="740" y="428" width="240" height="112" rx="16" fill="#2c4d69"/>
+</svg>

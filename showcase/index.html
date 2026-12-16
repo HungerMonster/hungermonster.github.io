@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HungerMonster Showcase</title>
+  <meta name="description" content="Project showcase.">
+  <link rel="icon" href="../assets/img/Mascot.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Showcase</h1>
+    <a class="back" href="../">← Back to home</a>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects by category"></div>
+  </header>
+
+  <main>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>No projects in this category.</p>
+  </main>
+
+  <dialog class="sheet" id="detail" aria-labelledby="detail-title">
+    <div class="sheet__bar">
+      <button type="button" class="sheet__close" id="detail-close">Close ✕</button>
+    </div>
+    <article class="sheet__body">
+      <p class="sheet__meta" id="detail-category"></p>
+      <h1 id="detail-title"></h1>
+      <div class="sheet__media" id="detail-gallery" role="group" aria-label="Project previews"></div>
+      <p class="sheet__text" id="detail-text"></p>
+      <div class="sheet__actions">
+        <a class="card card--button" id="detail-link" href="#" target="_blank" rel="noopener">Open project →</a>
+      </div>
+    </article>
+  </dialog>
+
+  <script src="showcase.js"></script>
+</body>
+</html>

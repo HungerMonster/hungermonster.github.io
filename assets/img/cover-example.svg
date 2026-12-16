@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Placeholder cover image">
+  <rect width="512" height="512" fill="#203a52"/>
+  <rect x="48" y="48" width="416" height="416" rx="28" fill="#2c4d69" stroke="#e3c3a3" stroke-width="6"/>
+  <circle cx="256" cy="216" r="96" fill="#e3c3a3"/>
+  <circle cx="256" cy="216" r="44" fill="#203a52"/>
+  <rect x="144" y="360" width="224" height="20" rx="8" fill="#fdf0dc"/>
+  <rect x="184" y="404" width="144" height="14" rx="6" fill="#b4929c"/>
+</svg>
