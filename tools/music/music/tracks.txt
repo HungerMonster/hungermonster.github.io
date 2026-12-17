@@ -1,0 +1,4 @@
+# One audio file per line. Files live in this music/ folder.
+# itch.io uses this list to find your tracks.
+# Add a title after | if you want:  battle.mp3 | Battle Theme
+sample.wav | HungerMonster Theme (sample)

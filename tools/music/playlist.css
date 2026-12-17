@@ -1,0 +1,322 @@
+/* MusicHub styles. The default look uses the HungerMonster design system colors
+   and the default font is Pixelify Sans. Change the colors and font in this
+   file before you publish your own copy. */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/pixelify-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/pixelify-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --page-bg: #14212e;
+  --panel-bg: #203a52;
+  --panel-hover: #2c4d69;
+  --line: rgba(253, 240, 220, 0.18);
+  --line-strong: rgba(253, 240, 220, 0.3);
+  --text: #fdf0dc;
+  --soft: rgba(253, 240, 220, 0.68);
+  --accent: #e3c3a3;
+  --accent-text: #14212e;
+  --disc: #7f6782;
+  --groove: #4d4866;
+  --label: #b4929c;
+  --font: "Pixelify Sans", "Courier New", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--page-bg);
+  background-image: radial-gradient(circle at 50% 0%, var(--panel-bg), var(--page-bg) 70%);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1 {
+  line-height: 1.2;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.player {
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  padding: 22px;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.vinyl {
+  position: relative;
+  width: clamp(180px, 46vw, 250px);
+  aspect-ratio: 1 / 1;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  padding: 10px;
+  background:
+    repeating-radial-gradient(circle at center, var(--disc) 0 5px, var(--groove) 5px 7px);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 30px rgba(8, 4, 14, 0.6), inset 0 0 0 5px var(--groove);
+}
+
+.vinyl img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--groove);
+  animation: spin 9s linear infinite;
+  animation-play-state: paused;
+}
+
+.player.is-playing .vinyl img {
+  animation-play-state: running;
+}
+
+.vinyl-hole {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 17%;
+  height: 17%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--page-bg);
+  border: 4px solid var(--label);
+  box-shadow: 0 0 0 2px var(--groove);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.info {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 420px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.info h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 4vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  color: var(--soft);
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.ctl {
+  min-height: 42px;
+  min-width: 72px;
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  background-color: var(--panel-hover);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.ctl:hover,
+.ctl:focus-visible {
+  border-color: var(--accent);
+}
+
+.ctl--play {
+  min-width: 104px;
+  color: var(--accent-text);
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.ctl:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.seek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.seek input[type="range"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-align: left;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.track:hover,
+.track:focus-visible {
+  background-color: var(--panel-hover);
+  border-color: var(--accent);
+}
+
+.track.is-active {
+  border-color: var(--accent);
+  background-color: var(--panel-hover);
+}
+
+.track-num {
+  flex: 0 0 auto;
+  width: 28px;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.track.is-active .track-num {
+  color: var(--accent);
+}
+
+.track-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.track-state {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--soft);
+}
+
+.track.is-active .track-state {
+  color: var(--accent);
+}
+
+.track.is-error .track-state {
+  color: var(--label);
+}
+
+.status {
+  margin: 0;
+  padding: 12px 14px;
+  color: var(--soft);
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+}
+
+@media (max-width: 560px) {
+  .player {
+    padding: 18px 12px 36px;
+  }
+  .deck {
+    padding: 16px;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl img {
+    animation: none;
+  }
+  .ctl,
+  .track {
+    transition: none;
+  }
+}

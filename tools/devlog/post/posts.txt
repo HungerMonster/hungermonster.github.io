@@ -1,0 +1,4 @@
+# One markdown file per line. Files live in this post/ folder.
+# File name rule: yyyy-mm-dd.md (one post per day).
+2026-12-16.md
+2026-12-15.md

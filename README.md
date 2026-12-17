@@ -1,3 +1,3 @@
-HungerMonster Potfolio as a Game Developer
+HungerMonster Portfolio as a Game Developer
 
-Please read the licence.md!
+Please read the [LICENSE.md](LICENSE.md)

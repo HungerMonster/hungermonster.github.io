@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devlog</title>
+  <meta name="description" content="Daily markdown devlog. One post per day.">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="stylesheet" href="devlog.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="site-title">Devlog</h1>
+    <button type="button" class="menu-toggle" id="post-menu-toggle" aria-expanded="false" aria-controls="post-menu" aria-label="Show post list" hidden>
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="menu-text">Posts</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <nav class="side" id="post-menu" aria-label="Devlog posts">
+      <div class="side-head">
+        <span class="side-title">Posts</span>
+        <button type="button" class="menu-close" id="post-menu-close" aria-label="Close post list">&times;</button>
+      </div>
+      <ol class="post-list" id="post-list"></ol>
+    </nav>
+
+    <article class="post" id="post" aria-live="polite">
+      <p class="empty">Loading posts...</p>
+    </article>
+  </main>
+
+  <div class="menu-backdrop" id="post-menu-backdrop" aria-hidden="true"></div>
+
+  <script src="devlog.js"></script>
+</body>
+</html>

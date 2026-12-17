@@ -14,7 +14,7 @@
   }
 
   var script = document.currentScript;
-  var audioSrc = (script && script.dataset.audio) || "assets/audio/music.mp3";
+  var audioSrc = (script && script.dataset.audio) || "assets/audio/music.wav";
   var STORAGE_KEY = "hm-music-state";
 
   var player = document.createElement("div");
@@ -242,6 +242,9 @@
 
   toggle.addEventListener("click", function () {
     if (toggle.classList.contains("is-unavailable")) {
+      // Show that the click did something while the browser retries the file.
+      label.textContent = "Retrying...";
+      toggle.setAttribute("aria-label", "Retrying music");
       audio.load();
     }
 
