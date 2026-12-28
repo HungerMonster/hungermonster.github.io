@@ -30,10 +30,9 @@ condition is that you make the tool your own by changing the visual
 elements that identify it as a HungerMonster tool, so that it matches your
 own style or personality. Specifically, you must change:
 
-- the favicon (`favicon.png`),
-- the artwork/icon image (`cover.png` in MusicHub),
-- the color scheme (`COLORS` in the tool script and the color variables in
-  the tool stylesheet).
+- the favicon,
+- the artwork/icon image,
+- the color scheme.
 
 You are welcome to retain the underlying code logic and layout structure.
 However, you may not publish any tool that preserves the original visual
