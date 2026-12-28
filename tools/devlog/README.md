@@ -19,6 +19,7 @@ The colors are:
 | Soft text | `rgba(253, 240, 220, 0.68)` | `--soft` | `COLORS.soft` |
 | Accent | `#e3c3a3` | `--accent` | `COLORS.accent` |
 | Accent text | `#14212e` | `--accent-text` | `COLORS.accentText` |
+| Quote | `#b4929c` | `--quote` | `COLORS.quote` |
 
 Before you publish your own copy, you must change the favicon (`favicon.png`),
 the icon, and the colors. You do not have to credit HungerMonster or link

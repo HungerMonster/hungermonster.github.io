@@ -21,15 +21,15 @@
   // CONFIG — folder names and labels.
   // collection is the playlist or album name. Set it to "My Album" or any
   // name you want. It shows as "NAME - 1 TRACK" above the track title.
-  // audioFolder is relative to this tool page, for example "music/" or "../songs/".
+  // audioFolder is relative to this tool page, for example "musichub/" or "../songs/".
   // On GitHub Pages a static page cannot read the folder, so the page asks the
   // GitHub API for the file list in the same project folder. Leave repo and
   // repoFolder empty to find the current GitHub Pages repo and folder
   // automatically. Set both only to use a fixed repo and folder, for example
   // on a custom domain.
   var CONFIG = {
-    tracksFile: "music/tracks.txt",
-    audioFolder: "music/",
+    tracksFile: "musichub/tracks.txt",
+    audioFolder: "musichub/",
     repo: "",
     repoFolder: "",
     collection: "Playlist",
@@ -369,8 +369,8 @@
     return tryUrl(0);
   }
 
-  // Optional list. Titles and fallback files come from music/tracks.txt.
-  // One line = one audio file inside music/.
+  // Optional list. Titles and fallback files come from musichub/tracks.txt.
+  // One line = one audio file inside musichub/.
   // Add a title after | if you want:  battle.mp3 | Battle Theme
   function parseTracks(text) {
     var result = [];
@@ -384,7 +384,7 @@
           return;
         }
         var parts = line.split("|");
-        var file = parts[0].trim().replace(/^\.?\//, "").replace(/^music\//i, "");
+        var file = parts[0].trim().replace(/^\.?\//, "").replace(/^(?:musichub|music)\//i, "");
         if (!file || /[\\/]/.test(file) || file === "." || file === "..") {
           return;
         }
@@ -444,7 +444,7 @@
   // Find music without running a script:
   // 1. folder listing (local server or autoindex host),
   // 2. GitHub API (GitHub Pages),
-  // 3. music/tracks.txt (fallback for other static hosts).
+  // 3. musichub/tracks.txt (fallback for other static hosts).
   function discoverTracks() {
     var host = String(window.location.hostname || "").toLowerCase();
     var githubPages = /\.github\.io$/.test(host) && apiTargets().length > 0;
@@ -634,7 +634,7 @@
         nextBtn.hidden = true;
       }
       showStatus(
-        "No tracks found. Put .wav, .mp3, .ogg, .m4a, or .flac files in the music/ folder. On a static host that cannot list folders, also write the file names in music/tracks.txt."
+        "No tracks found. Put .wav, .mp3, .ogg, .m4a, or .flac files in the musichub/ folder. On a static host that cannot list folders, also write the file names in musichub/tracks.txt."
       );
       return;
     }

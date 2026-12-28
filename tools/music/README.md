@@ -44,7 +44,7 @@ tools/music/
 ├── fonts/
 │   ├── pixelify-sans-latin.woff2
 │   └── pixelify-sans-latin-ext.woff2
-├── music/
+├── musichub/
 │   ├── tracks.txt    Optional titles + fallback file list
 │   └── sample.wav    Sample track (replace it with your music)
 ├── README.md         This file
@@ -67,7 +67,7 @@ the files and zip them again.
 - Spinning vinyl disc. It turns only while a track plays.
 - Track selector. Click a track to play it. Use Prev / Next to change tracks.
 - Works with one track: Prev and Next hide, and the track loops.
-- Reads `.wav`, `.mp3`, `.ogg`, `.m4a`, and `.flac` files from `music/`.
+- Reads `.wav`, `.mp3`, `.ogg`, `.m4a`, and `.flac` files from `musichub/`.
 - Default look uses the HungerMonster design system. `COLORS` sits at the top
   of `playlist.js`. The colors and font sit at the top of `playlist.css`.
 
@@ -98,20 +98,20 @@ change it freely.
 The list loads by itself on page load. The page looks for files in three
 places, in this order:
 
-1. The `music/` folder itself, on a local server or a host that lists folders.
+1. The `musichub/` folder itself, on a local server or a host that lists folders.
    The folder path is relative to the tool page and comes from
    `CONFIG.audioFolder` in `playlist.js`.
 2. The GitHub API, on GitHub Pages. The page reads the same project folder
    through the repo that serves the page. It finds the repo and folder
    address from the page address. Leave `CONFIG.repo` and
    `CONFIG.repoFolder` empty for this.
-3. `music/tracks.txt`, as a fallback for static hosts like itch.io.
+3. `musichub/tracks.txt`, as a fallback for static hosts like itch.io.
 
 Set `CONFIG.repo` (`"Owner/reponame"`) and `CONFIG.repoFolder` only when
 you want a fixed repo or folder, for example on a custom domain. When they
 are set, the page uses them instead of the current project folder.
 
-In `music/tracks.txt`, one line is one audio file. Add a title with a pipe:
+In `musichub/tracks.txt`, one line is one audio file. Add a title with a pipe:
 
 ```
 intro.wav
@@ -119,7 +119,7 @@ battle.mp3 | Battle Theme
 ```
 
 On a static host that cannot list folders (for example itch.io), write the
-file names in `music/tracks.txt`, one per line. itch.io uses this list to
+file names in `musichub/tracks.txt`, one per line. itch.io uses this list to
 find your tracks. Titles in `tracks.txt` are also used when the list is found
 another way.
 

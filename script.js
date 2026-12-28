@@ -152,7 +152,11 @@ window.PROJECTS = [
       opened = true;
     }
     if (pushUrl) {
-      window.history.pushState({ showcase: true }, "", "showcase/");
+      try {
+        window.history.pushState({ showcase: true }, "", "showcase/");
+      } catch (error) {
+        // History can be blocked on file:// or restricted contexts. The layer still opens.
+      }
     }
   }
 

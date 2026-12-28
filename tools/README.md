@@ -13,7 +13,7 @@ its files ready to edit or upload.
 
 Every tool finds its own files on page load. No script is needed to see new
 music or new posts. On a static host that cannot list folders (for example
-itch.io), add the file names to the tool's `.txt` list (`music/tracks.txt`
+itch.io), add the file names to the tool's `.txt` list (`musichub/tracks.txt`
 or `post/posts.txt`) so the page can find them.
 
 ## Default look

@@ -50,7 +50,7 @@ Open `devlog.js` and edit the `COLOR SEGMENT` at the top.
 `COLORS` changes the page colors. The defaults use the HungerMonster design
 system colors: page `#14212e`, panel `#203a52`, panel hover `#2c4d69`,
 text `#fdf0dc`, soft text `rgba(253, 240, 220, 0.68)`, accent `#e3c3a3`,
-and accent text `#14212e`. Replace `favicon.png` with your own icon. The
+accent text `#14212e`, and quote `#b4929c`. Replace `favicon.png` with your own icon. The
 default `favicon.png` is the HungerMonster Mascot favicon.
 The `CONFIG` block right below `COLORS` changes folder names, the title, and
 the GitHub Pages auto-list folder.

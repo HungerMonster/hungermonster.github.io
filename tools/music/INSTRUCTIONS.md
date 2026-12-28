@@ -8,20 +8,20 @@ You make the music, copy it in, zip the folder, and upload it.
 ## 1. Add your music
 
 1. Make or export your music as `.wav` or `.mp3`.
-2. Copy the music files into `music/`.
+2. Copy the music files into `musichub/`.
 3. Reload the page. The list updates on around 5 minutes.
-   - Local server or folder-listing host: the page reads `music/`.
+   - Local server or folder-listing host: the page reads `musichub/`.
    - GitHub Pages: the page reads the same project folder through the GitHub
      API. It finds the repo and folder from the page address. Leave `repo`
      and `repoFolder` empty in `CONFIG` (top of `playlist.js`).
    - Static host with no folder list (for example itch.io): write the file
-     names in `music/tracks.txt`, one per line. itch.io uses this list to
+     names in `musichub/tracks.txt`, one per line. itch.io uses this list to
      find your tracks. You can add a title after a pipe:
      `battle.mp3 | Battle Theme`.
 
    Set `repo` (`Owner/reponame`) and `repoFolder` in `CONFIG` only for a fixed
    repo or folder, for example on a custom domain.
-4. Delete `music/sample.wav` and remove its line from `music/tracks.txt`
+4. Delete `musichub/sample.wav` and remove its line from `musichub/tracks.txt`
    when you publish your own music.
 
 ## 2. Replace the cover
@@ -98,13 +98,13 @@ Check that every track shows, plays, pauses, and moves to the next track.
 `musichub.zip` is ready to upload. It has `index.html` at the top.
 
 1. Make your edits first: `playlist.js`, `playlist.css`, `cover.png`,
-   `favicon.png`, and the files in `music/`. Write each audio file name in
-   `music/tracks.txt`.
+   `favicon.png`, and the files in `musichub/`. Write each audio file name in
+   `musichub/tracks.txt`.
 2. If you edit the files, zip them with `index.html` at the top of the zip.
    Do not put them inside an extra folder.
 3. On itch.io, make a new project for your soundtrack.
 4. Upload `musichub.zip` as an HTML5 file. Mark it "This file will be played in the browser".
-5. Under downloads, upload each music file from `music/` as its own downloadable file.
+5. Under downloads, upload each music file from `musichub/` as its own downloadable file.
 6. Set the page size to 512 x 512 (the player is a fixed 512 x 512 box).
    On phone and mobile it scales down evenly to fit the screen, and it also
    works inside a 512 x 512 itch.io embed.
@@ -114,7 +114,7 @@ Check that every track shows, plays, pauses, and moves to the next track.
 
 `musichub.zip` has the tool files at the top level, including `index.html`:
 `playlist.css`, `playlist.js`, `cover.png`, `favicon.png`, `fonts/`,
-`music/`, `README.md`, and `INSTRUCTIONS.md`. There is no extra wrapper
+`musichub/`, `README.md`, and `INSTRUCTIONS.md`. There is no extra wrapper
 folder. You can upload it directly to itch.io as a playable HTML5 file, or
 unzip it to edit the files and zip them again.
 
