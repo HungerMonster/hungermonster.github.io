@@ -1,7 +1,11 @@
 # MusicHub
 
-A small music preview player, made for itch.io HTML5 pages and open web pages.
-Listeners can play and preview every track before they download it.
+A small music preview player, strictly for itch.io projects (itch.io HTML5
+pages only). Listeners can play and preview every track before they download it.
+
+The player is a fixed 512 x 512 box, so it fits a 512 x 512 itch.io embed and
+works on phone and mobile too: on smaller screens the whole 512 x 512 stage
+scales down evenly to fit, so nothing is cut off.
 
 The page finds the music files by itself on page load. You do not need to run
 a script to see new tracks.
@@ -54,6 +58,8 @@ the files and zip them again.
 
 ## Features
 
+- Fixed 512 x 512 size, strictly for itch.io projects. On phone and mobile the
+  fixed stage scales down to fit the screen without reflowing the layout.
 - One cover for all tracks. Put any 2048 x 2048 image at `cover.png`.
 - Playlist or album name. Set `CONFIG.collection` in `playlist.js` to the name
   of your playlist or album, for example `"My Album"`. It shows as

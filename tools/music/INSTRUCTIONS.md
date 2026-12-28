@@ -1,6 +1,8 @@
 # MusicHub — Instructions
 
-This workflow matches an itch.io HTML5 music preview page.
+This workflow matches an itch.io HTML5 music preview page. MusicHub is strictly
+for itch.io projects. The player is a fixed 512 x 512 box, and on phone and
+mobile screens the fixed stage scales down evenly to fit.
 You make the music, copy it in, zip the folder, and upload it.
 
 ## 1. Add your music
@@ -103,8 +105,10 @@ Check that every track shows, plays, pauses, and moves to the next track.
 3. On itch.io, make a new project for your soundtrack.
 4. Upload `musichub.zip` as an HTML5 file. Mark it "This file will be played in the browser".
 5. Under downloads, upload each music file from `music/` as its own downloadable file.
-6. Set the page size to fit a wide box, for example 880 x 700.
-7. Save and test the page on itch.io.
+6. Set the page size to 512 x 512 (the player is a fixed 512 x 512 box).
+   On phone and mobile it scales down evenly to fit the screen, and it also
+   works inside a 512 x 512 itch.io embed.
+7. Save and test the page on itch.io, including on a phone if you can.
 
 ## 8. What is inside the download zip
 

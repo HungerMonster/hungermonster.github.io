@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MusicHub</title>
-  <meta name="description" content="Preview a playlist or album with a spinning disc and a track selector.">
+  <meta name="description" content="Music preview player strictly for itch.io projects. Fixed 512 x 512 size that fits phones and mobile too.">
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
   <link rel="stylesheet" href="playlist.css">
 </head>
 <body>
-  <main class="player" id="player">
+  <main class="player" id="player" data-fixed-size="512">
     <section class="deck">
       <div class="vinyl" id="vinyl" aria-hidden="true">
         <img id="cover" src="cover.png" alt="" width="2048" height="2048">
@@ -37,6 +37,7 @@
 
     <ol class="tracks" id="tracks" aria-label="Track list"></ol>
     <p class="status" id="status" role="status" hidden></p>
+    <p class="note">Strictly for itch.io projects &middot; Fixed 512 &times; 512 &middot; Fits phone &amp; mobile</p>
   </main>
 
   <audio id="audio" preload="metadata"></audio>

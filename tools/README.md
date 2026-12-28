@@ -50,7 +50,7 @@ Each tool README and INSTRUCTIONS file has the same tutorial.
 
 | Tool | Folder | Zip | Live preview |
 | --- | --- | --- | --- |
-| MusicHub | `tools/music/` | `tools/music/musichub.zip` | `/tools/music/` |
+| MusicHub (strictly for itch.io projects, fixed 512 x 512, fits phone/mobile) | `tools/music/` | `tools/music/musichub.zip` | `/tools/music/` |
 | Devlog | `tools/devlog/` | `tools/devlog/devlog.zip` | `/tools/devlog/` |
 
 ## Files in this folder

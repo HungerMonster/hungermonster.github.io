@@ -90,6 +90,23 @@
     return;
   }
 
+  // Fixed 512 x 512 stage, strictly for itch.io projects. On smaller phone or
+  // mobile screens, scale the whole stage down evenly so it still fits.
+  function fitStage() {
+    var baseWidth = player.offsetWidth || 512;
+    var baseHeight = player.offsetHeight || 512;
+    var scale = Math.min(
+      1,
+      window.innerWidth / baseWidth,
+      window.innerHeight / baseHeight
+    );
+    player.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+  }
+
+  window.addEventListener("resize", fitStage);
+  window.addEventListener("orientationchange", fitStage);
+  fitStage();
+
   var tracks = [];
   var current = -1;
   var itemButtons = [];
