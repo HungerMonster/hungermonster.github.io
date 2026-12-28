@@ -1,8 +1,10 @@
 /* MusicHub styles. The default look uses the HungerMonster design system colors
    and the default font is Pixelify Sans. Change the colors and font in this
    file before you publish your own copy.
-   The player is a fixed 512 x 512 stage, strictly for itch.io projects.
-   On smaller phone or mobile screens it scales down visually to fit. */
+   The player is a fixed 512 x 512 design, strictly for itch.io projects.
+   --stage is the largest square that fits the screen, capped at 512px, and --u
+   is one "design pixel" of the 512 x 512 layout. Everything is sized from --u
+   so the whole player scales down cleanly on phone and mobile screens. */
 
 @font-face {
   font-family: "Pixelify Sans";
@@ -41,12 +43,26 @@
   --label: #b4929c;
   --font: "Pixelify Sans", "Courier New", monospace;
   --stage-size: 512px;
+  --stage: min(100vw, 100dvh, var(--stage-size));
+  --u: calc(var(--stage) / 512);
+}
+
+@supports not (height: 100dvh) {
+  :root {
+    --stage: min(100vw, 100vh, var(--stage-size));
+  }
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  font-size: calc(var(--u) * 16);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -62,7 +78,7 @@ body {
   background-image: radial-gradient(circle at 50% 0%, var(--panel-bg), var(--page-bg) 70%);
   color: var(--text);
   font-family: var(--font);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -80,15 +96,14 @@ h1 {
 }
 
 .player {
-  width: var(--stage-size);
-  height: var(--stage-size);
+  width: var(--stage);
+  height: var(--stage);
   flex: 0 0 auto;
-  padding: 14px;
+  padding: calc(var(--u) * 14);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: calc(var(--u) * 10);
   overflow: hidden;
-  transform-origin: center center;
 }
 
 .deck {
@@ -96,25 +111,31 @@ h1 {
   flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 14px;
+  gap: calc(var(--u) * 14);
+  padding: calc(var(--u) * 14);
   flex: 0 0 auto;
   background-color: var(--panel-bg);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: calc(var(--u) * 14);
 }
 
 .vinyl {
   position: relative;
-  width: 132px;
+  width: calc(var(--u) * 132);
   aspect-ratio: 1 / 1;
   flex: 0 0 auto;
   border-radius: 50%;
-  padding: 7px;
+  padding: calc(var(--u) * 7);
   background:
-    repeating-radial-gradient(circle at center, var(--disc) 0 5px, var(--groove) 5px 7px);
+    repeating-radial-gradient(
+      circle at center,
+      var(--disc) 0 calc(var(--u) * 5),
+      var(--groove) calc(var(--u) * 5) calc(var(--u) * 7)
+    );
   border: 1px solid var(--line-strong);
-  box-shadow: 0 12px 30px rgba(8, 4, 14, 0.6), inset 0 0 0 5px var(--groove);
+  box-shadow:
+    0 calc(var(--u) * 12) calc(var(--u) * 30) rgba(8, 4, 14, 0.6),
+    inset 0 0 0 5px var(--groove);
 }
 
 .vinyl img {
@@ -159,7 +180,7 @@ h1 {
 }
 
 .eyebrow {
-  margin: 0 0 2px;
+  margin: 0 0 calc(var(--u) * 2);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -167,13 +188,13 @@ h1 {
 }
 
 .info h1 {
-  margin: 0 0 4px;
+  margin: 0 0 calc(var(--u) * 4);
   font-size: 1.22rem;
   overflow-wrap: anywhere;
 }
 
 .hint {
-  margin: 0 0 8px;
+  margin: 0 0 calc(var(--u) * 8);
   font-size: 0.76rem;
   color: var(--soft);
 }
@@ -181,14 +202,14 @@ h1 {
 .controls {
   display: flex;
   justify-content: center;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: calc(var(--u) * 6);
+  margin-bottom: calc(var(--u) * 8);
 }
 
 .ctl {
-  min-height: 34px;
-  min-width: 54px;
-  padding: 5px 11px;
+  min-height: calc(var(--u) * 34);
+  min-width: calc(var(--u) * 54);
+  padding: calc(var(--u) * 5) calc(var(--u) * 11);
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -206,7 +227,7 @@ h1 {
 }
 
 .ctl--play {
-  min-width: 78px;
+  min-width: calc(var(--u) * 78);
   color: var(--accent-text);
   background-color: var(--accent);
   border-color: var(--accent);
@@ -220,7 +241,7 @@ h1 {
 .seek {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(var(--u) * 6);
   font-size: 0.72rem;
   color: var(--soft);
   font-variant-numeric: tabular-nums;
@@ -236,11 +257,11 @@ h1 {
 .tracks {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: calc(var(--u) * 5);
   flex: 1 1 auto;
   min-height: 0;
   margin: 0;
-  padding: 0 2px 0 0;
+  padding: 0 calc(var(--u) * 2) 0 0;
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
@@ -250,16 +271,16 @@ h1 {
 .track {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: calc(var(--u) * 10);
   width: 100%;
-  padding: 8px 11px;
+  padding: calc(var(--u) * 8) calc(var(--u) * 11);
   font: inherit;
   font-size: 0.84rem;
   color: var(--text);
   text-align: left;
   background-color: var(--panel-bg);
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: calc(var(--u) * 9);
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease;
 }
@@ -277,7 +298,7 @@ h1 {
 
 .track-num {
   flex: 0 0 auto;
-  width: 24px;
+  width: calc(var(--u) * 24);
   color: var(--soft);
   font-variant-numeric: tabular-nums;
 }
@@ -312,24 +333,18 @@ h1 {
 .status {
   flex: 0 0 auto;
   margin: 0;
-  padding: 8px 10px;
+  padding: calc(var(--u) * 8) calc(var(--u) * 10);
   font-size: 0.78rem;
   color: var(--soft);
   text-align: center;
   border: 1px dashed var(--line-strong);
-  border-radius: 10px;
+  border-radius: calc(var(--u) * 10);
 }
 
 .note {
   flex: 0 0 auto;
   margin: 0;
-  font-size: 0.62rem;
-  line-height: 1.3;
-  letter-spacing: 0.05em;
-  text-align: center;
-  text-transform: uppercase;
-  color: var(--soft);
-  opacity: 0.85;
+  min-height: calc(var(--u) * 12);
 }
 
 @media (prefers-reduced-motion: reduce) {

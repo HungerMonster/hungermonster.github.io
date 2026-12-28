@@ -90,17 +90,21 @@
     return;
   }
 
-  // Fixed 512 x 512 stage, strictly for itch.io projects. On smaller phone or
-  // mobile screens, scale the whole stage down evenly so it still fits.
+  // Fixed 512 x 512 design, strictly for itch.io projects. CSS already shrinks
+  // the stage with --stage, but some mobile fullscreen runners report a larger
+  // iframe than the visible phone screen. Also include the physical screen size
+  // so the stage never gets cut off on phones.
   function fitStage() {
-    var baseWidth = player.offsetWidth || 512;
-    var baseHeight = player.offsetHeight || 512;
-    var scale = Math.min(
-      1,
-      window.innerWidth / baseWidth,
-      window.innerHeight / baseHeight
+    var screenW = window.screen && window.screen.width ? window.screen.width : 512;
+    var screenH = window.screen && window.screen.height ? window.screen.height : 512;
+    var size = Math.min(
+      512,
+      window.innerWidth || 512,
+      window.innerHeight || 512,
+      screenW,
+      screenH
     );
-    player.style.transform = scale < 1 ? "scale(" + scale + ")" : "";
+    document.documentElement.style.setProperty("--stage", Math.max(160, size) + "px");
   }
 
   window.addEventListener("resize", fitStage);
