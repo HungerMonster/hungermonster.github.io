@@ -563,9 +563,9 @@ window.PROJECTS = [
   var TOOLS = [
     {
       name: "MusicHub",
-      desc: "Music preview player strictly for itch.io projects. Fixed 512 x 512 size that fits phone and mobile too. One shared 2048 x 2048 cover, a spinning disc, and a track selector.",
-      tryPath: "music/",
-      zipPath: "music/musichub.zip"
+      desc: "Simple music preview player for itch.io projects. A centered card with a big round play button, pill progress bar, loop and mute controls, and a track list with durations.",
+      tryPath: "musichub/",
+      zipPath: "musichub/musichub.zip"
     },
     {
       name: "Devlog",

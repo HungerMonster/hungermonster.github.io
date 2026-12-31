@@ -48,7 +48,7 @@ license and the font copyright notice is included in `assets/fonts/OFL.txt`
 (and in `fonts/OFL.txt` inside each tool). You may either keep the default
 font or replace it with your preferred choice. For instructions on changing
 the font, please refer to the `README.md` inside the relevant tool folder
-(for example `tools/music/` or `tools/devlog/`).
+(for example `tools/musichub/` or `tools/devlog/`).
 
 5. Exception for Assets Originally Published Under Other Projects
 Certain assets included in this repository (for example cover images,

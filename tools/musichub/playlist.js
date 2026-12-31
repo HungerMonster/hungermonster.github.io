@@ -12,32 +12,32 @@
     text: "#fdf0dc",
     soft: "rgba(253, 240, 220, 0.68)",
     accent: "#e3c3a3",
-    accentText: "#14212e",
-    disc: "#7f6782",
-    groove: "#4d4866",
-    label: "#b4929c"
+    accentText: "#14212e"
   };
 
   // CONFIG — folder names and labels.
   // collection is the playlist or album name. Set it to "My Album" or any
-  // name you want. It shows as "NAME - 1 TRACK" above the track title.
-  // audioFolder is relative to this tool page, for example "musichub/" or "../songs/".
+  // name you want. It shows as "NAME - 1 TRACK" above the player.
+  // audioFolder is relative to this tool page, for example "music/" or "../songs/".
   // On GitHub Pages a static page cannot read the folder, so the page asks the
   // GitHub API for the file list in the same project folder. Leave repo and
   // repoFolder empty to find the current GitHub Pages repo and folder
   // automatically. Set both only to use a fixed repo and folder, for example
   // on a custom domain.
   var CONFIG = {
-    tracksFile: "musichub/tracks.txt",
-    audioFolder: "musichub/",
+    tracksFile: "music/tracks.txt",
+    audioFolder: "music/",
     repo: "",
     repoFolder: "",
-    collection: "Playlist",
-    hint: "Press play to preview a track."
+    collection: "Playlist"
   };
 
   var AUDIO_EXT = /\.(wav|mp3|ogg|m4a|flac)$/i;
   var CACHE_MS = 300000;
+  var ICON_PLAY =
+    '<svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>';
+  var ICON_PAUSE =
+    '<svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 
   // A normal reload should show files added since the last visit. The API
   // response is cached for other page loads to stay under GitHub's rate limit.
@@ -69,9 +69,6 @@
   rootStyle.setProperty("--soft", COLORS.soft);
   rootStyle.setProperty("--accent", COLORS.accent);
   rootStyle.setProperty("--accent-text", COLORS.accentText);
-  rootStyle.setProperty("--disc", COLORS.disc);
-  rootStyle.setProperty("--groove", COLORS.groove);
-  rootStyle.setProperty("--label", COLORS.label);
 
   var player = document.getElementById("player");
   var audio = document.getElementById("audio");
@@ -82,6 +79,8 @@
   var playBtn = document.getElementById("play");
   var prevBtn = document.getElementById("prev");
   var nextBtn = document.getElementById("next");
+  var loopBtn = document.getElementById("loop");
+  var muteBtn = document.getElementById("mute");
   var seek = document.getElementById("seek");
   var curTime = document.getElementById("cur-time");
   var durTime = document.getElementById("dur-time");
@@ -90,30 +89,10 @@
     return;
   }
 
-  // Fixed 512 x 512 design, strictly for itch.io projects. CSS already shrinks
-  // the stage with --stage, but some mobile fullscreen runners report a larger
-  // iframe than the visible phone screen. Also include the physical screen size
-  // so the stage never gets cut off on phones.
-  function fitStage() {
-    var screenW = window.screen && window.screen.width ? window.screen.width : 512;
-    var screenH = window.screen && window.screen.height ? window.screen.height : 512;
-    var size = Math.min(
-      512,
-      window.innerWidth || 512,
-      window.innerHeight || 512,
-      screenW,
-      screenH
-    );
-    document.documentElement.style.setProperty("--stage", Math.max(160, size) + "px");
-  }
-
-  window.addEventListener("resize", fitStage);
-  window.addEventListener("orientationchange", fitStage);
-  fitStage();
-
   var tracks = [];
   var current = -1;
   var itemButtons = [];
+  var loopOn = false;
 
   function showStatus(text) {
     statusEl.textContent = text;
@@ -127,12 +106,12 @@
 
   function formatTime(seconds) {
     if (!isFinite(seconds) || seconds < 0) {
-      return "0:00";
+      return "00:00";
     }
     var total = Math.floor(seconds);
     var m = Math.floor(total / 60);
     var s = total % 60;
-    return m + ":" + (s < 10 ? "0" : "") + s;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
   }
 
   function titleFromFile(file) {
@@ -369,8 +348,8 @@
     return tryUrl(0);
   }
 
-  // Optional list. Titles and fallback files come from musichub/tracks.txt.
-  // One line = one audio file inside musichub/.
+  // Optional list. Titles and fallback files come from music/tracks.txt.
+  // One line = one audio file inside music/.
   // Add a title after | if you want:  battle.mp3 | Battle Theme
   function parseTracks(text) {
     var result = [];
@@ -384,7 +363,7 @@
           return;
         }
         var parts = line.split("|");
-        var file = parts[0].trim().replace(/^\.?\//, "").replace(/^(?:musichub|music)\//i, "");
+        var file = parts[0].trim().replace(/^\.?\//, "").replace(/^(?:music|musichub)\//i, "");
         if (!file || /[\\/]/.test(file) || file === "." || file === "..") {
           return;
         }
@@ -420,7 +399,8 @@
     return {
       file: file,
       src: CONFIG.audioFolder + encodePath(file),
-      title: customTitle || titleFromFile(file) || file
+      title: customTitle || titleFromFile(file) || file,
+      duration: null
     };
   }
 
@@ -444,7 +424,7 @@
   // Find music without running a script:
   // 1. folder listing (local server or autoindex host),
   // 2. GitHub API (GitHub Pages),
-  // 3. musichub/tracks.txt (fallback for other static hosts).
+  // 3. music/tracks.txt (fallback for other static hosts).
   function discoverTracks() {
     var host = String(window.location.hostname || "").toLowerCase();
     var githubPages = /\.github\.io$/.test(host) && apiTargets().length > 0;
@@ -468,10 +448,21 @@
       });
   }
 
+  function setSeekProgress(ratio) {
+    if (!seek) {
+      return;
+    }
+    ratio = Math.max(0, Math.min(1, ratio || 0));
+    var pct = (ratio * 100).toFixed(2) + "%";
+    seek.style.setProperty("--progress", pct);
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      seek.value = String(Math.round(ratio * 1000));
+    }
+  }
+
   function updatePlayButton() {
     var playing = !audio.paused && current >= 0;
     player.classList.toggle("is-playing", playing);
-    playBtn.textContent = playing ? "Pause" : "Play";
     playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
   }
 
@@ -479,17 +470,66 @@
     itemButtons.forEach(function (button, index) {
       var active = index === current;
       button.classList.toggle("is-active", active);
-      var state = button.querySelector(".track-state");
-      if (state) {
-        if (button.classList.contains("is-error")) {
-          state.textContent = "Error";
-        } else if (active) {
-          state.textContent = audio.paused ? "Selected" : "Playing";
-        } else {
-          state.textContent = "Play";
-        }
-      }
+      button.classList.toggle("is-playing", active && !audio.paused);
     });
+  }
+
+  function updateLoopButton() {
+    if (!loopBtn) {
+      return;
+    }
+    loopBtn.classList.toggle("is-active", loopOn);
+    loopBtn.setAttribute("aria-pressed", loopOn ? "true" : "false");
+    loopBtn.setAttribute("aria-label", loopOn ? "Loop on" : "Loop off");
+    audio.loop = loopOn || tracks.length === 1;
+  }
+
+  function updateMuteButton() {
+    if (!muteBtn) {
+      return;
+    }
+    muteBtn.classList.toggle("is-muted", audio.muted);
+    muteBtn.setAttribute("aria-pressed", audio.muted ? "true" : "false");
+    muteBtn.setAttribute("aria-label", audio.muted ? "Unmute" : "Mute");
+  }
+
+  // Read each track's duration for the track list without changing the
+  // current audio source.
+  function probeDuration(track, index) {
+    if (track.duration != null) {
+      return;
+    }
+    try {
+      var probe = new Audio();
+      probe.preload = "metadata";
+      probe.src = track.src;
+      probe.addEventListener("loadedmetadata", function () {
+        if (isFinite(probe.duration) && probe.duration > 0) {
+          track.duration = probe.duration;
+          var durEl = itemButtons[index] && itemButtons[index].querySelector(".track-dur");
+          if (durEl) {
+            durEl.textContent = formatTime(track.duration);
+          }
+          if (index === current && durTime) {
+            durTime.textContent = formatTime(track.duration);
+          }
+        }
+        probe.removeAttribute("src");
+        try {
+          probe.load();
+        } catch (error) {
+          // Ignore cleanup errors.
+        }
+      });
+      probe.addEventListener("error", function () {
+        var durEl = itemButtons[index] && itemButtons[index].querySelector(".track-dur");
+        if (durEl && track.duration == null) {
+          durEl.textContent = "--:--";
+        }
+      });
+    } catch (error) {
+      // Metadata probe is optional.
+    }
   }
 
   function renderTracks() {
@@ -501,22 +541,29 @@
       var button = document.createElement("button");
       button.type = "button";
       button.className = "track";
+      button.setAttribute("aria-label", "Play " + track.title);
+
+      var playIcon = document.createElement("span");
+      playIcon.className = "track-play";
+      playIcon.setAttribute("aria-hidden", "true");
+      playIcon.innerHTML = ICON_PLAY + ICON_PAUSE;
 
       var num = document.createElement("span");
       num.className = "track-num";
-      num.textContent = (index + 1 < 10 ? "0" : "") + (index + 1);
+      num.textContent = (index + 1) + ".";
 
       var name = document.createElement("span");
       name.className = "track-name";
       name.textContent = track.title;
 
-      var state = document.createElement("span");
-      state.className = "track-state";
-      state.textContent = "Play";
+      var dur = document.createElement("span");
+      dur.className = "track-dur";
+      dur.textContent = track.duration != null ? formatTime(track.duration) : "--:--";
 
+      button.appendChild(playIcon);
       button.appendChild(num);
       button.appendChild(name);
-      button.appendChild(state);
+      button.appendChild(dur);
 
       button.addEventListener("click", function () {
         if (index === current) {
@@ -529,6 +576,7 @@
       item.appendChild(button);
       list.appendChild(item);
       itemButtons.push(button);
+      probeDuration(track, index);
     });
   }
 
@@ -560,18 +608,19 @@
 
     clearStatus();
     titleEl.textContent = track.title;
-    audio.loop = tracks.length === 1;
+    audio.loop = loopOn || tracks.length === 1;
     audio.src = track.src;
     audio.load();
 
-    if (seek && !seek.disabled) {
+    if (seek) {
       seek.value = "0";
+      seek.style.setProperty("--progress", "0%");
     }
     if (curTime) {
-      curTime.textContent = "0:00";
+      curTime.textContent = "00:00";
     }
     if (durTime) {
-      durTime.textContent = "0:00";
+      durTime.textContent = track.duration != null ? formatTime(track.duration) : "00:00";
     }
 
     if (itemButtons[index]) {
@@ -612,6 +661,12 @@
     if (seek) {
       seek.disabled = !enabled;
     }
+    if (loopBtn) {
+      loopBtn.disabled = !enabled;
+    }
+    if (muteBtn) {
+      muteBtn.disabled = !enabled;
+    }
   }
 
   function collectionName() {
@@ -634,7 +689,7 @@
         nextBtn.hidden = true;
       }
       showStatus(
-        "No tracks found. Put .wav, .mp3, .ogg, .m4a, or .flac files in the musichub/ folder. On a static host that cannot list folders, also write the file names in musichub/tracks.txt."
+        "No tracks found. Put .wav, .mp3, .ogg, .m4a, or .flac files in the music/ folder. On a static host that cannot list folders, also write the file names in music/tracks.txt."
       );
       return;
     }
@@ -649,6 +704,8 @@
     countEl.textContent = collectionName() + " - " + tracks.length + (single ? " track" : " tracks");
     titleEl.textContent = tracks[0].title;
     setControlsEnabled(true);
+    updateLoopButton();
+    updateMuteButton();
     renderTracks();
     loadTrack(0, false);
     updateActiveItem();
@@ -669,12 +726,28 @@
     });
   }
 
+  if (loopBtn) {
+    loopBtn.addEventListener("click", function () {
+      loopOn = !loopOn;
+      updateLoopButton();
+    });
+  }
+
+  if (muteBtn) {
+    muteBtn.addEventListener("click", function () {
+      audio.muted = !audio.muted;
+      updateMuteButton();
+    });
+  }
+
   if (seek) {
     seek.addEventListener("input", function () {
       if (!isFinite(audio.duration) || audio.duration <= 0) {
         return;
       }
-      audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+      var ratio = Number(seek.value) / 1000;
+      audio.currentTime = ratio * audio.duration;
+      setSeekProgress(ratio);
     });
   }
 
@@ -700,8 +773,18 @@
   });
 
   audio.addEventListener("loadedmetadata", function () {
-    if (durTime) {
-      durTime.textContent = formatTime(audio.duration);
+    if (current >= 0 && tracks[current] && isFinite(audio.duration) && audio.duration > 0) {
+      tracks[current].duration = audio.duration;
+      if (durTime) {
+        durTime.textContent = formatTime(audio.duration);
+      }
+      var durEl = itemButtons[current] && itemButtons[current].querySelector(".track-dur");
+      if (durEl) {
+        durEl.textContent = formatTime(audio.duration);
+      }
+    }
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      setSeekProgress(audio.currentTime / audio.duration);
     }
   });
 
@@ -709,10 +792,12 @@
     if (curTime) {
       curTime.textContent = formatTime(audio.currentTime);
     }
-    if (seek && isFinite(audio.duration) && audio.duration > 0) {
-      seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      setSeekProgress(audio.currentTime / audio.duration);
     }
   });
+
+  audio.addEventListener("volumechange", updateMuteButton);
 
   audio.addEventListener("error", function () {
     if (current < 0 || !tracks[current]) {
@@ -727,11 +812,6 @@
   });
 
   // Load the track list on page load.
-  var hint = document.querySelector(".hint");
-  if (hint && CONFIG.hint) {
-    hint.textContent = CONFIG.hint;
-  }
-
   discoverTracks()
     .then(function (found) {
       setup(found);

@@ -13,7 +13,7 @@ its files ready to edit or upload.
 
 Every tool finds its own files on page load. No script is needed to see new
 music or new posts. On a static host that cannot list folders (for example
-itch.io), add the file names to the tool's `.txt` list (`musichub/tracks.txt`
+itch.io), add the file names to the tool's `.txt` list (`music/tracks.txt`
 or `post/posts.txt`) so the page can find them.
 
 ## Default look
@@ -50,7 +50,7 @@ Each tool README and INSTRUCTIONS file has the same tutorial.
 
 | Tool | Folder | Zip | Live preview |
 | --- | --- | --- | --- |
-| MusicHub (strictly for itch.io projects, fixed 512 x 512, fits phone/mobile) | `tools/music/` | `tools/music/musichub.zip` | `/tools/music/` |
+| MusicHub (simple centered player for itch.io projects, fits phone/mobile) | `tools/musichub/` | `tools/musichub/musichub.zip` | `/tools/musichub/` |
 | Devlog | `tools/devlog/` | `tools/devlog/devlog.zip` | `/tools/devlog/` |
 
 ## Files in this folder
@@ -59,7 +59,7 @@ Each tool README and INSTRUCTIONS file has the same tutorial.
 tools/
 ├── index.html   Tool list page (uses ../style.css and ../script.js)
 ├── README.md    This guide
-├── music/       MusicHub tool folder
+├── musichub/    MusicHub tool folder
 └── devlog/      Devlog tool folder
 ```
 

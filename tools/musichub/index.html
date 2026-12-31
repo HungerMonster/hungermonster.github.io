@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicHub</title>
+  <meta name="description" content="Simple music preview player for itch.io projects.">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="stylesheet" href="playlist.css">
+</head>
+<body>
+  <main class="player" id="player">
+    <section class="deck">
+      <p class="eyebrow" id="track-count">Playlist</p>
+
+      <div class="now">
+        <button type="button" class="play-big" id="play" aria-label="Play" disabled>
+          <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+
+        <div class="now-main">
+          <div class="now-head">
+            <h1 id="now-title">Loading...</h1>
+            <span class="time"><span id="cur-time">00:00</span> / <span id="dur-time">00:00</span></span>
+          </div>
+
+          <input class="seek" type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+
+          <div class="subcontrols">
+            <div class="transport">
+              <button type="button" class="icon-btn" id="prev" aria-label="Previous track">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6h2v12H6zm3.5 6L18 6v12z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="next" aria-label="Next track">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l8.5 6L6 18V6zm10 0h2v12h-2z"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="loop" aria-label="Loop off" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+              </button>
+            </div>
+
+            <button type="button" class="icon-btn" id="mute" aria-label="Mute" aria-pressed="false">
+              <svg class="icon-volume" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.47 4.47 0 0 0 16.5 12zM14 3.23v2.06a7 7 0 0 1 0 13.42v2.06a9 9 0 0 0 0-17.54z"/></svg>
+              <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 9v6h4l5 5V4L7 9H3zm18.5 3-2.5-2.5-1.4 1.4 2.5 2.5-2.5 2.5 1.4 1.4 2.5-2.5 2.5 2.5 1.4-1.4-2.5-2.5 2.5-2.5-1.4-1.4-2.5 2.5z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ol class="tracks" id="tracks" aria-label="Track list"></ol>
+    <p class="status" id="status" role="status" hidden></p>
+  </main>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="playlist.js"></script>
+</body>
+</html>
